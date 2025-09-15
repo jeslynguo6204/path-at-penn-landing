@@ -1,0 +1,211 @@
+:root{
+    /* Penn palette */
+    --penn-navy:#011F5B;
+    --panel-blue:#0a2d6b;
+    --penn-red:#990000;
+    --ink:#0b0c0e;
+    --bg:#f3f5f8;
+    --white:#fff;
+  
+    /* Calendar sizing dimensions */
+    --time-gutter:60px;         /* left time column */
+    --day-header:36px;          /* top day of the week row */
+    --rows:8;                   /* 8 time slots shown */
+    --cal-pad-left: 8px;        /* padding so friday doesn't run off */
+    --cal-pad-right: 22px;      /* more padding on the right than left */
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    overflow:hidden;                 /* no page scrolling */
+  }
+  
+  /* Phone frame view; grid locks sections into the viewport */
+  .page{
+    height:100vh;
+    max-width:430px;
+    margin:0 auto;
+    background:#fff;
+    display:grid;
+    grid-template-rows: auto minmax(0, 48vh) 1fr auto;  /* brandbar | top half | calendar | bottom bar */
+  }
+  
+  /* Penn brand bar */
+  .brandbar{
+    background:var(--penn-navy);
+    color:#cfe1ff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 14px;
+  }
+  .brand-left{display:flex; align-items:center;}
+  .brand-logo{
+    height: 28px;          
+    width: auto;
+    display: block;
+  }
+  .brand-right{font-size:14px;}
+  .brand-right strong{color:#fff}
+  
+  /* ----- TOP HALF OF PAGE ----- */
+  .top{
+    overflow:hidden;               /* keep to the half screen */
+    display:flex;
+    flex-direction:column;
+  }
+  
+  /* Search bar and overlay */
+  .hero{ position:relative; background:#000; }
+  .hero img{ width:100%; height:auto; display:block; }
+  
+  .search{
+    position:absolute; top:12px; left:50%; transform:translateX(-50%);
+    width:calc(100% - 28px);
+    background:#fff; border-radius:999px;
+    display:flex; align-items:center; gap:10px;
+    padding:8px 12px;
+  }
+  .search .icon{color:#3b3f45; display:inline-flex}
+  .search input{border:0; outline:0; font-size:14px; flex:1; color:#222;}
+  .filter-btn{border:0; background:transparent; color:#3b3f45; padding:4px; border-radius:10px; cursor:pointer;}
+  
+  
+  /* Explore panels */
+  .panels{ padding:8px 10px; }
+  .panel{
+    display:flex; align-items:center; gap:8px;
+    background:var(--panel-blue); color:#fff; text-decoration:none;
+    border-radius:3px; padding:6px 8px; font-weight:500; font-size:12px; letter-spacing:.3px;
+    margin-bottom:2px;
+  }
+  .panel .chev{ width:22px; height:28px; line-height:28px; text-align:center; border-radius:2px; font-size:18px; }
+  .panel .label{flex:1}
+  
+
+
+  /* ----- BOTTOM HALF: CONDENSED CALENDAR ----- */
+  .calendar{
+    display:flex; flex-direction:column;
+    min-height:0;                           /* allow it to flex without forcing overflow */
+  }
+  .cal-title{
+    background:var(--penn-red); color:#fff;
+    font-size:20px; font-weight:500;
+    padding:6px 12px;
+    flex:0 0 auto;
+  }
+  .cal-body{
+    position:relative;
+    flex:1 1 auto;
+    min-height:0;
+
+     /* side gutters so the grid is narrower */
+     padding: 0 var(--cal-pad-right) 8px var(--cal-pad-left);
+
+
+    /* calculate slot + col widths from available box */
+    --slot: calc((100% - var(--day-header)) / var(--rows));
+    --colw: calc(
+        (100% - var(--time-gutter) - var(--cal-pad-left) - var(--cal-pad-right)) / 5
+    );
+  }
+  
+  /* day labels row */
+  .cal-days{
+    position:absolute;
+    left:  calc(var(--time-gutter) + var(--cal-pad-left));
+    right: var(--cal-pad-right);
+    top: 0;
+    height: var(--day-header);
+    display:grid; grid-template-columns:repeat(5,1fr);
+    align-items:center; justify-items:center;
+    color:#6b7280; font-size:12px; font-weight:600;
+    border-bottom:1px solid #e5e7eb;
+    background:#fff;
+  }
+  
+  /* time labels column */
+  .cal-times{
+    position:absolute;
+  left: var(--cal-pad-left);
+  top: var(--day-header);
+  bottom: 0;
+  width: var(--time-gutter);
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:6px 8px 10px 0; text-align:right; color:#6b7280; font-size:12px;
+  }
+  
+  /* grid background (lines) */
+  .cal-grid{
+    position:absolute;
+  left:  calc(var(--time-gutter) + var(--cal-pad-left));
+  right: var(--cal-pad-right);
+  top: var(--day-header);
+  bottom: 0;
+    border-left:1px solid #e5e7eb; border-right:1px solid #e5e7eb; border-bottom:1px solid #e5e7eb;
+    border-radius:4px;
+    background:
+      /* vertical day columns */
+      repeating-linear-gradient(to right, #e5e7eb 0, #e5e7eb 1px, transparent 1px, transparent var(--colw)),
+      /* horizontal hour rows */
+      repeating-linear-gradient(to bottom, #e5e7eb 0, #e5e7eb 1px, transparent 1px, transparent var(--slot));
+  }
+  
+  /* courses */
+  .event{
+    position: absolute;
+    /* position within the calendar */
+    left:  calc(var(--cal-pad-left) + var(--time-gutter) + var(--col) * var(--colw));
+    top:   calc(var(--day-header) + var(--start) * var(--slot));
+    width: calc(var(--colw) - 16px);
+    height: calc((var(--end) - var(--start)) * var(--slot));
+  
+    /* visual design for courses*/
+    background: #C7D9EE;
+    color:#0b2547;
+    font-size:6px;
+    padding: 3px 8px;
+    display:flex; align-items:flex-start; justify-content:flex-start;
+  }
+  .event .event-stripe{
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #D71920;     
+    display: block;         
+  }
+  .event .event-inner{padding:0;}
+  .event .event-title{font-weight:500; margin:0 0 px;}
+  .event .event-sub{opacity:.85; margin:0;}
+  
+  /* Bottom nav bar*/
+  .bottomnav{
+    display:flex; justify-content:space-around; align-items:center; gap:10px;
+    padding:12px 10px 10px; background:#eef3fb; border-top:1px solid #d6e0f7;
+  }
+  /* little navy rectangle above the active icon */
+.navitem[aria-current="page"]::before{
+    content:"";
+    position:absolute;
+    top:-14px;                    /* distance above the icon */
+    left:50%;
+    transform:translateX(-50%);
+    width:28px;                  
+    height:4px;
+    background:var(--penn-navy); 
+    border-radius:1px;
+  }
+  .navitem{ color:#0b2d6b; text-decoration:none; position:relative; display:inline-flex; }
+  .cart .badge{
+    position:absolute; right:-6px; top:-4px; background:var(--penn-navy); color:#fff;
+    font-size:12px; font-weight:700; line-height:18px; width:22px; height:18px; border-radius:12px; text-align:center;
+  }
+  
