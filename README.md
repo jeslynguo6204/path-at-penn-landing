@@ -1,20 +1,17 @@
 # Path@Penn – Mobile Landing (HTML/CSS)
 
-A single-screen, non-scrollable mock of the Path@Penn mobile landing page built with plain HTML/CSS.
+A single-screen, non-scrollable mock of an upgraded Path@Penn mobile landing page built with plain HTML/CSS.
 
-## Overview
+## Key Overview
 
 - Sticky search bar on home page
 - Two action panels
 - Condensed weekly calendar (Mon–Fri, 8am–3pm)
 - Sticky bottom navigation bar for improved navigation 
 
----
-
 ## How to Run
 
-### Easiest (double-click)
-Open `index.html` in any browser.
+Open `index.html` in any browser and run.
 
 ## Attributions
 
